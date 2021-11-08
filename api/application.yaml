@@ -1,0 +1,76 @@
+swagger: "2.0"
+info:
+  description: "Quiz App API Spec"
+  version: "1.0.0"
+  title: "Quiz App Server"
+  contact:
+    email: "ericss@umich.edu"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+host: "localhost"
+basePath: "/v1"
+tags:
+- name: "Game"
+  description: "Quiz Game"
+schemes:
+- "http"
+paths:
+  /game/create:
+    get:
+      tags:
+      - "Game"
+      summary: "Create a new game"
+      description: ""
+      operationId: "createGame"
+      consumes:
+      - "application/json"
+      produces:
+      - "application/json"
+      parameters:
+      - in: query
+        name: numQuestions
+        description: The number of questions to create
+        type: integer
+        required: true
+      responses:
+        '200':
+          description: ""
+          schema:
+            $ref: '#/definitions/Game'
+        '405':
+          description: "Invalid input"
+definitions:
+  Game:
+    type: "object"
+    required:
+      - id
+    properties:
+      id:
+        type: string
+      questions:
+        type: array
+        items:
+          $ref: '#/definitions/Question'
+  Question:
+    type: object
+    required:
+      - userName
+    properties:
+      question:
+        type: string
+      choices:
+        type: array
+        items:
+          type: string
+          minItems: 4
+          maxItems: 4
+      answer:
+        type: string
+    example:
+      '{
+          "question": "What is the sum of 3 and 3",
+            "choices" : [ "3", "6", "9", "0" ]
+            "answer" : "6";
+      }'
+        
