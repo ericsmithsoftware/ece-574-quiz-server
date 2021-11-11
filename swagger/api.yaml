@@ -9,7 +9,7 @@ info:
     name: "Apache 2.0"
     url: "http://www.apache.org/licenses/LICENSE-2.0.html"
 host: "localhost"
-basePath: "/v1"
+basePath: "/quiz/v1"
 tags:
 - name: "Game"
   description: "Quiz Game"
@@ -67,10 +67,3 @@ definitions:
           maxItems: 4
       answer:
         type: string
-    example:
-      '{
-          "question": "What is the sum of 3 and 3",
-            "choices" : [ "3", "6", "9", "0" ]
-            "answer" : "6";
-      }'
-        

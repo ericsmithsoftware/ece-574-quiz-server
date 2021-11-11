@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	
+	<parent>
+		<groupId>com.quiz.app</groupId>
+		<artifactId>quiz-server-parent</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+	<groupId>com.quiz.app</groupId>
+	<artifactId>quiz-server-api</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>QuizServer</name>
+	<description>Web Server for Quiz App</description>
+	
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.springfox</groupId>
+			<artifactId>springfox-swagger2</artifactId>
+			<version>3.0.0</version>
+		</dependency>
+		<dependency>
+			<groupId>io.swagger</groupId>
+			<artifactId>swagger-core</artifactId>
+			<version>1.5.21</version>
+		</dependency>
+		<dependency>
+			<groupId>javax.xml.bind</groupId>
+			<artifactId>jaxb-api</artifactId>
+			<version>2.3.1</version>
+		</dependency>
+		<dependency>
+			<groupId>com.sun.xml.bind</groupId>
+			<artifactId>jaxb-core</artifactId>
+			<version>3.0.0</version>
+		</dependency>
+		<dependency>
+			<groupId>com.sun.xml.bind</groupId>
+			<artifactId>jaxb-impl</artifactId>
+			<version>3.0.0</version>
+		</dependency>
+		<dependency>
+			<groupId>javax.annotation</groupId>
+			<artifactId>javax.annotation-api</artifactId>
+			<version>1.3.2</version>
+		</dependency>
+	</dependencies>
+	
+	<build>
+		<plugins>
+			<plugin>
+    			<groupId>io.swagger</groupId>
+   		 		<artifactId>swagger-codegen-maven-plugin</artifactId>
+    			<version>2.4.5</version>
+    			<executions>
+        			<execution>
+						<id>api</id>
+            			<goals>
+                			<goal>generate</goal>
+            			</goals>
+            			<configuration>
+                			<inputSpec>${project.basedir}/../swagger/api.yaml</inputSpec>
+							<apiPackage>${swagger.code.generation.base.package}.api</apiPackage>
+							<modelPackage>${swagger.code.generation.base.package}.model</modelPackage>
+               		 		<language>spring</language>
+                			<configOptions>
+								<dateLibrary>java</dateLibrary>
+								<configPackage>${swagger.code.generation.base.package}.config</configPackage>
+								<basePackage>${swagger.code.generation.base.package}.handler</basePackage>
+                			</configOptions>
+            			</configuration>
+        			</execution>
+    			</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>**/GameApiController.class</exclude>
+						<exclude>**/SwaggerDocumentationConfig.class</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+
+		</plugins>
+	</build>	
+
+</project>
