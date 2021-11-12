@@ -5,7 +5,7 @@
 	
 	<groupId>com.quiz.app</groupId>
 	<artifactId>quiz-server-parent</artifactId>
-	<version>${service.version}</version>
+	<version>0.0.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>quiz-server-parent</name>
 	

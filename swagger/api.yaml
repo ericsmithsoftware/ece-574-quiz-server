@@ -11,34 +11,125 @@ info:
 host: "localhost"
 basePath: "/quiz/v1"
 tags:
-- name: "Game"
-  description: "Quiz Game"
+  - name: "Create"
+    description: "game creation operations"
+  - name: "Get"
+    description: "gameplay metadata"
+  - name: "Play"
+    description: "gameplay operations"
 schemes:
-- "http"
+  - "http"
 paths:
+  /game/topics:
+    get:
+      tags:
+        - "Get"
+      summary: "Provides a list of topics in the database to choose from"
+      description: "Get Topics"
+      operationId: "getTopics"
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      responses:
+        '200':
+          description: "OK"
+          schema:
+            type: array
+            items:
+              type: string
+              minItems: 1
+        '400':
+          description: "Invalid input"
+        '500':
+          description: "Internal Error"
+  /game/topics/{topic}/questions/add:
+    post:
+      tags:
+        - "Create"
+      summary: "Add questions to a topic"
+      description: "Add Questions"
+      operationId: "addQuestions"
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      parameters:
+        - in: path
+          name: topic
+          description: The topic to add the questions to
+          type: string
+          required: true
+        - in: body
+          name: questions
+          description: The questions to be created
+          required: true
+          schema:
+            type: object
+            properties:
+              questions:
+                $ref: '#/definitions/Question'
+      responses:
+        '202':
+          description: "Accepted"
+        '400':
+          description: "Invalid input"
+        '404':
+          description: "Not Found"
+        '500':
+          description: "Internal Error"
   /game/create:
     get:
       tags:
-      - "Game"
+        - "Create"
       summary: "Create a new game"
-      description: ""
+      description: "Create Game"
       operationId: "createGame"
       consumes:
-      - "application/json"
+        - "application/json"
       produces:
-      - "application/json"
+        - "application/json"
       parameters:
-      - in: query
-        name: numQuestions
-        description: The number of questions to create
-        type: integer
-        required: true
+        - in: query
+          name: numQuestions
+          description: The number of questions to create
+          type: integer
+          required: true
+        - in: query
+          name: topic
+          description: The topic to be quizzed on
+          type: string
+          required: true
       responses:
         '200':
-          description: ""
+          description: "OK"
           schema:
             $ref: '#/definitions/Game'
-        '405':
+        '400':
+          description: "Invalid input"
+  /game/join:
+    get:
+      tags:
+        - "Play"
+      summary: "Play a new game"
+      description: "Join a game"
+      operationId: "joinGame"
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      parameters:
+        - in: query
+          name: gameId
+          description: The ID of the game to be joined
+          type: string
+          required: true
+      responses:
+        '200':
+          description: "OK"
+          schema:
+            $ref: '#/definitions/Quiz'
+        '400':
           description: "Invalid input"
 definitions:
   Game:
@@ -48,6 +139,14 @@ definitions:
     properties:
       id:
         type: string
+  Quiz:
+    type: "object"
+    required:
+      - gameId
+      - questions
+    properties:
+      gameId:
+        type: string
       questions:
         type: array
         items:
@@ -55,7 +154,9 @@ definitions:
   Question:
     type: object
     required:
-      - userName
+      - question
+      - choices
+      - answer
     properties:
       question:
         type: string
