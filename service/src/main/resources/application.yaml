@@ -1,0 +1,15 @@
+spring:
+  profiles.active: h2
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password: password
+    driverClassName: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    open-in-view: true
+    hibernate.ddl-auto: none
+  sql.init.mode: always
+  h2.console.enabled: true
+logging.level.org.hibernate.SQL: DEBUG
+

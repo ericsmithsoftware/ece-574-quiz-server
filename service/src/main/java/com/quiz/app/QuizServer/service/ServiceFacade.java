@@ -1,6 +1,8 @@
 package com.quiz.app.QuizServer.service;
 
+import com.quiz.app.QuizServer.mapper.TopicMapper;
 import com.quiz.app.model.Game;
+import com.quiz.app.model.Topics;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import java.util.List;
@@ -23,7 +25,8 @@ public class ServiceFacade {
         return gameService.createGame(numQuestions, topic);
     }
 
-    public List<String> getTopics() {
-        return metadataService.getTopics();
+    public Topics getTopics() {
+        List<String> topicsNames = metadataService.getTopics();
+        return TopicMapper.mapTopics(topicsNames);
     }
 }

@@ -35,10 +35,7 @@ paths:
         '200':
           description: "OK"
           schema:
-            type: array
-            items:
-              type: string
-              minItems: 1
+            $ref: '#/definitions/Topics'
         '400':
           description: "Invalid input"
         '500':
@@ -132,6 +129,11 @@ paths:
         '400':
           description: "Invalid input"
 definitions:
+  Topics:
+    type: array
+    items:
+      type: string
+      minItems: 1
   Game:
     type: "object"
     required:

@@ -7,19 +7,18 @@ import com.quiz.app.api.GameApi;
 import com.quiz.app.model.Game;
 import com.quiz.app.model.Questions;
 import com.quiz.app.model.Quiz;
+import com.quiz.app.model.Topics;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/quiz/v1/")
 public class GameController implements GameApi {
 
-    private ServiceFacade serviceFacade;
+    private final ServiceFacade serviceFacade;
 
     @Autowired
     public GameController(ServiceFacade serviceFacade){
@@ -28,6 +27,9 @@ public class GameController implements GameApi {
 
     @Override
     public ResponseEntity<Void> addQuestions(String topic, Questions questions) {
+
+        //add validation to ensure that question statement has a ? at the end
+        // add validation that the answer .equals one of the questions
         return null;
     }
 
@@ -49,9 +51,9 @@ public class GameController implements GameApi {
     }
 
     @Override
-    public ResponseEntity<List<String>> getTopics() {
-        List<String> topics = serviceFacade.getTopics();
-        return new ResponseEntity<>(topics, HttpStatus.OK);
+    public ResponseEntity<Topics> getTopics() {
+        Topics topics = serviceFacade.getTopics();
+        return new ResponseEntity<Topics>(topics, HttpStatus.OK);
     }
 
     @Override
