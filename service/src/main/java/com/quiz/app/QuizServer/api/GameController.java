@@ -7,7 +7,7 @@ import com.quiz.app.api.GameApi;
 import com.quiz.app.model.Game;
 import com.quiz.app.model.Questions;
 import com.quiz.app.model.Quiz;
-import com.quiz.app.model.Topics;
+import com.quiz.app.model.TopicList;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -51,9 +51,9 @@ public class GameController implements GameApi {
     }
 
     @Override
-    public ResponseEntity<Topics> getTopics() {
-        Topics topics = serviceFacade.getTopics();
-        return new ResponseEntity<Topics>(topics, HttpStatus.OK);
+    public ResponseEntity<TopicList> getTopics() {
+        TopicList topicList = serviceFacade.getTopics();
+        return new ResponseEntity<>(topicList, HttpStatus.OK);
     }
 
     @Override

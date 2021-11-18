@@ -1,6 +1,6 @@
 package com.quiz.app.QuizServer.mapper;
 
-import com.quiz.app.model.Topics;
+import com.quiz.app.model.TopicList;
 import java.util.List;
 
 public final class TopicMapper {
@@ -9,11 +9,11 @@ public final class TopicMapper {
 
     }
 
-    public static Topics mapTopics(List<String> topicNames){
-        Topics topics = new Topics();
+    public static TopicList mapTopics(List<String> topicNames){
+        TopicList topicList = new TopicList();
         if(!topicNames.isEmpty()){
-            topics.addAll(topicNames);
+            topicList.setTopics(topicNames);
         }
-        return topics;
+        return topicList;
     }
 }

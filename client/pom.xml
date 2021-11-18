@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	
+	<parent>
+		<groupId>com.quiz.app</groupId>
+		<artifactId>quiz-server-parent</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>quiz-server-client</artifactId>
+	<name>QuizServer</name>
+	<description>Web Server for Quiz App</description>
+	<packaging>jar</packaging>
+	
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.swagger</groupId>
+			<artifactId>swagger-annotations</artifactId>
+			<version>1.5.21</version>
+		</dependency>
+	</dependencies>
+	
+	<build>
+		<plugins>
+			<plugin>
+    			<groupId>io.swagger</groupId>
+   		 		<artifactId>swagger-codegen-maven-plugin</artifactId>
+    			<version>2.4.5</version>
+    			<executions>
+        			<execution>
+						<id>client</id>
+            			<goals>
+                			<goal>generate</goal>
+            			</goals>
+            			<configuration>
+                			<inputSpec>${project.basedir}/../swagger/api.yaml</inputSpec>
+					<apiPackage>${swagger.code.generation.base.package}.client.api</apiPackage>
+					<modelPackage>${swagger.code.generation.base.package}.client.model</modelPackage>
+               		 		<invokerPackage>${swagger.code.generation.base.package}.client.handler</invokerPackage>
+					<language>java</language>
+                			<library>resttemplate</library>
+					<configOptions>
+								<dateLibrary>java</dateLibrary>
+                			</configOptions>
+            			</configuration>
+        			</execution>
+    			</executions>
+			</plugin>
+		</plugins>
+	</build>	
+
+</project>

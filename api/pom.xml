@@ -8,11 +8,12 @@
 		<artifactId>quiz-server-parent</artifactId>
 		<version>0.0.1-SNAPSHOT</version>
 	</parent>
-	<groupId>com.quiz.app</groupId>
+
 	<artifactId>quiz-server-api</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>QuizServer</name>
 	<description>Web Server for Quiz App</description>
+	<packaging>jar</packaging>
 	
 	<dependencies>
 		<dependency>
