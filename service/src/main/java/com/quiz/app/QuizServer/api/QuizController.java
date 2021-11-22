@@ -40,23 +40,23 @@ public class QuizController implements QuizApi {
 
     @Override
     public ResponseEntity<Quiz> createQuiz(Integer numQuestions, String topic) {
-        LOGGER.info("Begin createGame - topic: {}. numQuestions: {}", topic, numQuestions);
+        LOGGER.info("Begin createQuiz - topic: {}. numQuestions: {}", topic, numQuestions);
         ResponseEntity<Quiz> response;
         try{
             RequestValidator.validate(numQuestions, topic);
-            Quiz quiz = serviceFacade.createGame(numQuestions, topic);
+            Quiz quiz = serviceFacade.createQuiz(numQuestions, topic);
             response = new ResponseEntity<>(quiz, HttpStatus.OK);
         } catch(BadRequestException e){
-            LOGGER.info("End addQuestions - BAD_REQUEST");
+            LOGGER.info("End createQuiz - BAD_REQUEST");
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
         catch(Exception e){
             e.printStackTrace();
-            LOGGER.info("End addQuestions - INTERNAL_ERROR");
+            LOGGER.info("End createQuiz - INTERNAL_ERROR");
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
-        LOGGER.info("End addQuestions");
+        LOGGER.info("End createQuiz");
         return response;
     }
 

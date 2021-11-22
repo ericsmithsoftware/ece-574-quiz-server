@@ -5,6 +5,6 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface GameContextRepository extends CrudRepository<QuizContext, String> {
+public interface QuizContextRepository extends CrudRepository<QuizContext, String> {
 
 }

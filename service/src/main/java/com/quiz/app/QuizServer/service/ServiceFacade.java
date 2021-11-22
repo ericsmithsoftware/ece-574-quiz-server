@@ -21,7 +21,7 @@ public class ServiceFacade {
         this.quizCreationService = quizCreationService;
     }
 
-    public Quiz createGame(int numQuestions, String topic){
+    public Quiz createQuiz(int numQuestions, String topic){
         return quizCreationService.createNewQuiz(numQuestions, topic);
     }
 

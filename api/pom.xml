@@ -83,7 +83,7 @@
 				<artifactId>maven-jar-plugin</artifactId>
 				<configuration>
 					<excludes>
-						<exclude>**/GameApiController.class</exclude>
+						<exclude>**/QuizApiController.class</exclude>
 						<exclude>**/SwaggerDocumentationConfig.class</exclude>
 					</excludes>
 				</configuration>
