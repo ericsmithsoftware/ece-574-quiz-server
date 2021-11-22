@@ -5,12 +5,12 @@ import org.springframework.data.redis.core.RedisHash;
 import java.util.List;
 
 @RedisHash
-public class GameContext {
+public class QuizContext {
 
     private String id;
     private List<Question> questionsList;
 
-    public GameContext() {
+    public QuizContext() {
 
     }
 
@@ -18,7 +18,7 @@ public class GameContext {
         return id;
     }
 
-    public GameContext setId(String id) {
+    public QuizContext setId(String id) {
         this.id = id;
         return this;
     }
@@ -27,7 +27,7 @@ public class GameContext {
         return questionsList;
     }
 
-    public GameContext setQuestionsList(List<Question> questionsList) {
+    public QuizContext setQuestionsList(List<Question> questionsList) {
         this.questionsList = questionsList;
         return this;
     }

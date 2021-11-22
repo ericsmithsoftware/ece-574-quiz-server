@@ -3,7 +3,7 @@ package com.quiz.app.QuizServer.api;
 import com.quiz.app.QuizServer.exception.BadRequestException;
 import com.quiz.app.QuizServer.service.ServiceFacade;
 import com.quiz.app.QuizServer.validation.RequestValidator;
-import com.quiz.app.api.GameApi;
+import com.quiz.app.api.QuizApi;
 import com.quiz.app.model.Questions;
 import com.quiz.app.model.Quiz;
 import com.quiz.app.model.TopicList;
@@ -17,14 +17,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/quiz/v1/")
-public class GameController implements GameApi {
+public class QuizController implements QuizApi {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(GameController.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(QuizController.class);
 
     private final ServiceFacade serviceFacade;
 
     @Autowired
-    public GameController(ServiceFacade serviceFacade){
+    public QuizController(ServiceFacade serviceFacade){
         this.serviceFacade = serviceFacade;
     }
 
@@ -39,7 +39,7 @@ public class GameController implements GameApi {
     }
 
     @Override
-    public ResponseEntity<Quiz> createGame(Integer numQuestions, String topic) {
+    public ResponseEntity<Quiz> createQuiz(Integer numQuestions, String topic) {
         LOGGER.info("Begin createGame - topic: {}. numQuestions: {}", topic, numQuestions);
         ResponseEntity<Quiz> response;
         try{
@@ -69,9 +69,10 @@ public class GameController implements GameApi {
     }
 
     @Override
-    public ResponseEntity<Quiz> joinGame(String gameId) {
-        LOGGER.info("Begin joinGame");
-        LOGGER.info("End joinGame");
+    public ResponseEntity<Quiz> takeQuiz() {
+        LOGGER.info("Begin takeQuiz");
+        LOGGER.info("End takeQuiz");
         return null;
     }
+
 }

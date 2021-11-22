@@ -1,6 +1,6 @@
 package com.quiz.app.QuizServer.service;
 
-import com.quiz.app.QuizServer.cache.GameContext;
+import com.quiz.app.QuizServer.cache.QuizContext;
 import com.quiz.app.QuizServer.domain.Question;
 import com.quiz.app.QuizServer.mapper.QuizMapper;
 import com.quiz.app.QuizServer.repository.GameContextRepository;
@@ -14,7 +14,7 @@ import java.util.Collections;
 import java.util.List;
 
 @Service
-public class GameService {
+public class QuizCreationService {
 
     private static final int ID_LENGTH = 6;
 
@@ -22,24 +22,24 @@ public class GameService {
     private final GameContextRepository gameContextRepository;
 
     @Autowired
-    public GameService(QuestionRepository questionRepository, GameContextRepository gameContextRepository){
+    public QuizCreationService(QuestionRepository questionRepository, GameContextRepository gameContextRepository){
         this.questionRepository = questionRepository;
         this.gameContextRepository = gameContextRepository;
     }
 
-    public Quiz createGame(int numQuestions, String topic) {
+    public Quiz createNewQuiz(int numQuestions, String topic) {
         List<Question> questions = questionRepository.findByTopicIgnoreCase(topic);
         List<Question> quizQuestions = getNumQuestionsFromList(numQuestions, questions);
 
-        String gameId = generateGameId();
+        String quizId = generateGameId();
 
-        GameContext gameContext = new GameContext()
-                .setId(gameId)
+        QuizContext quizContext = new QuizContext()
+                .setId(quizId)
                 .setQuestionsList(quizQuestions);
 
-        gameContextRepository.save(gameContext);
+        gameContextRepository.save(quizContext);
 
-        return QuizMapper.mapQuiz(gameId, quizQuestions);
+        return QuizMapper.mapQuiz(quizId, quizQuestions);
     }
 
     private List<Question> getNumQuestionsFromList(int numQuestions, List<Question> questions) {
@@ -50,6 +50,4 @@ public class GameService {
     private String generateGameId() {
         return RandomStringUtils.randomAlphabetic(ID_LENGTH);
     }
-
-
 }

@@ -10,9 +10,9 @@ public final class QuizMapper {
 
     }
 
-    public static Quiz mapQuiz(String gameId, List<Question> domainQuestions){
+    public static Quiz mapQuiz(String quizId, List<Question> domainQuestions){
         Quiz quiz = new Quiz();
-        quiz.setGameId(gameId);
+        quiz.setQuizId(quizId);
         quiz.setQuestions(mapQuestions(domainQuestions));
         return quiz;
     }

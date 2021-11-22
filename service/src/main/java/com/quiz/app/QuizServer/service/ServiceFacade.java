@@ -12,17 +12,17 @@ public class ServiceFacade {
 
     private QuizService quizService;
     private MetadataService metadataService;
-    private GameService gameService;
+    private QuizCreationService quizCreationService;
 
     @Autowired
-    public ServiceFacade(QuizService quizService, MetadataService metadataService, GameService gameService){
+    public ServiceFacade(QuizService quizService, MetadataService metadataService, QuizCreationService quizCreationService){
         this.quizService = quizService;
         this.metadataService = metadataService;
-        this.gameService = gameService;
+        this.quizCreationService = quizCreationService;
     }
 
     public Quiz createGame(int numQuestions, String topic){
-        return gameService.createGame(numQuestions, topic);
+        return quizCreationService.createNewQuiz(numQuestions, topic);
     }
 
     public TopicList getTopics() {
