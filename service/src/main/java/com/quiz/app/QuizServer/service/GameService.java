@@ -37,7 +37,7 @@ public class GameService {
                 .setId(gameId)
                 .setQuestionsList(quizQuestions);
 
-        //gameContextRepository.save(gameContext);
+        gameContextRepository.save(gameContext);
 
         return QuizMapper.mapQuiz(gameId, quizQuestions);
     }

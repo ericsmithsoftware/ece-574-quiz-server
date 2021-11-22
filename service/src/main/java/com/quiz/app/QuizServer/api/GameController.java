@@ -51,6 +51,7 @@ public class GameController implements GameApi {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
         catch(Exception e){
+            e.printStackTrace();
             LOGGER.info("End addQuestions - INTERNAL_ERROR");
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }

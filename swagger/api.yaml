@@ -155,7 +155,6 @@ definitions:
     required:
       - question
       - choices
-      - answer
     properties:
       question:
         type: string
@@ -165,5 +164,3 @@ definitions:
           type: string
           minItems: 4
           maxItems: 4
-      answer:
-        type: string

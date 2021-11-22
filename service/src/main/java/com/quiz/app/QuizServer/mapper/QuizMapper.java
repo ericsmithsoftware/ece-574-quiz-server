@@ -29,7 +29,6 @@ public final class QuizMapper {
     private static com.quiz.app.model.Question mapQuestion(Question domainQuestion) {
         com.quiz.app.model.Question question = new com.quiz.app.model.Question();
         question.setQuestion(domainQuestion.getQuestion());
-        question.setAnswer(domainQuestion.getAnswer());
         question.setChoices(mapChoices(domainQuestion));
         return question;
     }
