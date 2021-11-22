@@ -158,6 +158,10 @@ definitions:
           type: string
           minItems: 4
           maxItems: 4
+  Submissions:
+    type: array
+    items:
+      $ref: '#/definitions/Submission'
   Submission:
     type: object
     required:
