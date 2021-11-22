@@ -1,28 +1,54 @@
 package com.quiz.app.QuizServer.service;
 
-import com.quiz.app.QuizServer.mapper.GameMapper;
-import com.quiz.app.model.Game;
+import com.quiz.app.QuizServer.cache.GameContext;
+import com.quiz.app.QuizServer.domain.Question;
+import com.quiz.app.QuizServer.mapper.QuizMapper;
+import com.quiz.app.QuizServer.repository.GameContextRepository;
+import com.quiz.app.QuizServer.repository.QuestionRepository;
+import com.quiz.app.model.Quiz;
+import org.apache.commons.lang3.RandomStringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.Collections;
+import java.util.List;
 
 @Service
 public class GameService {
 
-    public GameService(){
+    private static final int ID_LENGTH = 6;
 
+    private final QuestionRepository questionRepository;
+    private final GameContextRepository gameContextRepository;
+
+    @Autowired
+    public GameService(QuestionRepository questionRepository, GameContextRepository gameContextRepository){
+        this.questionRepository = questionRepository;
+        this.gameContextRepository = gameContextRepository;
     }
 
-    public Game createGame(int numQuestions, String topic) {
+    public Quiz createGame(int numQuestions, String topic) {
+        List<Question> questions = questionRepository.findByTopicIgnoreCase(topic);
+        List<Question> quizQuestions = getNumQuestionsFromList(numQuestions, questions);
 
-        //potential design rework here so that we don't need to cache the topic/questions?
-        //or need to save the above
-        //generate gameId
         String gameId = generateGameId();
 
-        return GameMapper.mapGame("");
+        GameContext gameContext = new GameContext()
+                .setId(gameId)
+                .setQuestionsList(quizQuestions);
+
+        //gameContextRepository.save(gameContext);
+
+        return QuizMapper.mapQuiz(gameId, quizQuestions);
+    }
+
+    private List<Question> getNumQuestionsFromList(int numQuestions, List<Question> questions) {
+        Collections.shuffle(questions);
+        return questions.subList(0, numQuestions);
     }
 
     private String generateGameId() {
-        return "1234ASDF";
+        return RandomStringUtils.randomAlphabetic(ID_LENGTH);
     }
 
 

@@ -45,4 +45,61 @@ INSERT INTO QUESTION (TOPIC, QUESTION, CHOICE_ONE, CHOICE_TWO, CHOICE_THREE, CHO
 
 --Questions: Football TOPIC
 INSERT INTO QUESTION (TOPIC, QUESTION, CHOICE_ONE, CHOICE_TWO, CHOICE_THREE, CHOICE_FOUR, ANSWER) VALUES
-    ('Football', 'Who is the winningest coach in Michigan football history?', 'Lloyd Carr', 'Fritz Crisler', 'Bennie Oosterbaan', 'Bo Schembechler', 'Bo Schembechler');
+    ('Football',
+     'Who is the winningest coach in Michigan football history?',
+     'Lloyd Carr', 'Fritz Crisler', 'Bennie Oosterbaan', 'Bo Schembechler',
+     'Bo Schembechler');
+
+INSERT INTO QUESTION (TOPIC, QUESTION, CHOICE_ONE, CHOICE_TWO, CHOICE_THREE, CHOICE_FOUR, ANSWER) VALUES
+    ('Football',
+     'Which one of the following Wolverines did NOT win the Heisman Trophy?',
+     'Tom Brady', 'Tom Harmon', 'Desmond Howard', 'Charles Woodson',
+     'Tom Brady');
+
+INSERT INTO QUESTION (TOPIC, QUESTION, CHOICE_ONE, CHOICE_TWO, CHOICE_THREE, CHOICE_FOUR, ANSWER) VALUES
+    ('Football',
+     'Who is Michigan’s career leader in passing yards?',
+     'Elvis Grbac', 'Brian Griese', 'Chad Henne', 'John Navarre',
+     'Chad Henne');
+
+INSERT INTO QUESTION (TOPIC, QUESTION, CHOICE_ONE, CHOICE_TWO, CHOICE_THREE, CHOICE_FOUR, ANSWER) VALUES
+    ('Football',
+     'Who is Michigan’s career leader in rushing yards?',
+     'Mike Hart', 'Denard Robinson', 'Anthony Thomas', 'Tyrone Wheatley',
+     'Mike Hart');
+
+INSERT INTO QUESTION (TOPIC, QUESTION, CHOICE_ONE, CHOICE_TWO, CHOICE_THREE, CHOICE_FOUR, ANSWER) VALUES
+    ('Football',
+     'Who is Michigan’s career leader in receiving yards?',
+     'Anthony Carter', 'Braylon Edwards', 'Jeremy Gallon', 'Mario Manningham',
+     'Braylon Edwards');
+
+INSERT INTO QUESTION (TOPIC, QUESTION, CHOICE_ONE, CHOICE_TWO, CHOICE_THREE, CHOICE_FOUR, ANSWER) VALUES
+    ('Football',
+     'Who is Michigan’s career leader in sacks?',
+     'Taco Charlton', 'Brandon Graham', 'Mark Messner', 'LaMarr Woodley',
+     'Mark Messner');
+
+INSERT INTO QUESTION (TOPIC, QUESTION, CHOICE_ONE, CHOICE_TWO, CHOICE_THREE, CHOICE_FOUR, ANSWER) VALUES
+    ('Football',
+     'Who is Michigan’s career leader in interceptions?',
+     'Tom Curtis', 'Thom Darden', 'Leon Hall', 'Charles Woodson',
+     'Tom Curtis');
+
+INSERT INTO QUESTION (TOPIC, QUESTION, CHOICE_ONE, CHOICE_TWO, CHOICE_THREE, CHOICE_FOUR, ANSWER) VALUES
+    ('Football',
+     'Who is Michigan’s career scoring leader?',
+     'Quinn Nordin', 'Garrett Rivas', 'Tyrone Wheatley', 'Anthony Thomas',
+     'Garrett Rivas');
+
+INSERT INTO QUESTION (TOPIC, QUESTION, CHOICE_ONE, CHOICE_TWO, CHOICE_THREE, CHOICE_FOUR, ANSWER) VALUES
+    ('Football',
+     'Who holds the Michigan record for passing yards in a single game?',
+     'Todd Collins', 'Scott Dreisbach', 'Devin Gardener', 'Jake Rudock',
+     'Devin Gardener');
+
+INSERT INTO QUESTION (TOPIC, QUESTION, CHOICE_ONE, CHOICE_TWO, CHOICE_THREE, CHOICE_FOUR, ANSWER) VALUES
+    ('Football',
+     'Which team did Michigan beat 78-0 in 2016?',
+     'Bowling Green', 'Maryland', 'Rutgers', 'Western Kentucky',
+     'Rutgers');

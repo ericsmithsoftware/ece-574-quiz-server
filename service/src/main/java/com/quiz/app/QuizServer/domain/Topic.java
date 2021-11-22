@@ -6,6 +6,10 @@ import javax.persistence.*;
 @Table(name = "TOPIC")
 public class Topic {
 
+    public Topic(){
+
+    }
+
     @Id
     @GeneratedValue
     @Column(name="ID")

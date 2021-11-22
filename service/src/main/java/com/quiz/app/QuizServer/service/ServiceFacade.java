@@ -1,7 +1,7 @@
 package com.quiz.app.QuizServer.service;
 
 import com.quiz.app.QuizServer.mapper.TopicMapper;
-import com.quiz.app.model.Game;
+import com.quiz.app.model.Quiz;
 import com.quiz.app.model.TopicList;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -21,7 +21,7 @@ public class ServiceFacade {
         this.gameService = gameService;
     }
 
-    public Game createGame(int numQuestions, String topic){
+    public Quiz createGame(int numQuestions, String topic){
         return gameService.createGame(numQuestions, topic);
     }
 

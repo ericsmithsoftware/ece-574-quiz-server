@@ -101,7 +101,7 @@ paths:
         '200':
           description: "OK"
           schema:
-            $ref: '#/definitions/Game'
+            $ref: '#/definitions/Quiz'
         '400':
           description: "Invalid input"
   /game/join:
@@ -138,13 +138,6 @@ definitions:
         type: array
         items:
           type: string
-  Game:
-    type: "object"
-    required:
-      - id
-    properties:
-      id:
-        type: string
   Quiz:
     type: "object"
     required:
