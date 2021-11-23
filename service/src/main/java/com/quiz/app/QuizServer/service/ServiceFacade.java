@@ -2,6 +2,7 @@ package com.quiz.app.QuizServer.service;
 
 import com.quiz.app.QuizServer.mapper.ClientTypeMapper;
 import com.quiz.app.QuizServer.validation.RequestValidator;
+import com.quiz.app.model.Leaderboard;
 import com.quiz.app.model.Quiz;
 import com.quiz.app.model.Submissions;
 import com.quiz.app.model.TopicList;
@@ -51,10 +52,11 @@ public class ServiceFacade {
         return topicList;
     }
 
-    public void gradeQuiz(String quizId, Submissions submissions) {
-        LOGGER.info("Begin takeQuiz");
+    public Leaderboard gradeQuiz(String quizId, Submissions submissions) {
+        LOGGER.info("Begin gradeQuiz");
         RequestValidator.validateGradeQuiz(quizId, submissions);
-        quizGraderService.gradeQuiz(quizId, submissions);
-        LOGGER.info("End takeQuiz");
+        Leaderboard leaderboard = quizGraderService.gradeQuiz(quizId, submissions);
+        LOGGER.info("End gradeQuiz");
+        return leaderboard;
     }
 }

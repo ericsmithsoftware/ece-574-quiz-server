@@ -1,12 +1,14 @@
 package com.quiz.app.QuizServer.mapper;
 
+import com.quiz.app.QuizServer.cache.TopPlayers;
+import com.quiz.app.QuizServer.cache.UserScores;
 import com.quiz.app.QuizServer.domain.Question;
+import com.quiz.app.model.Leaderboard;
+import com.quiz.app.model.Position;
 import com.quiz.app.model.Quiz;
 import com.quiz.app.model.TopicList;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public final class ClientTypeMapper {
@@ -48,4 +50,29 @@ public final class ClientTypeMapper {
         }
         return topicList;
     }
+
+    public static Leaderboard mapLeaderBoard(TopPlayers topPlayers) {
+        Leaderboard leaderboard = new Leaderboard();
+
+        List<UserScores> userScoresList = topPlayers.getUserScores();
+        Collections.sort(userScoresList);
+        Collections.reverse(userScoresList);
+
+        for(int i = 0; i < userScoresList.size(); i++){
+            if(i >= 3){
+                break;
+            }
+            String username = userScoresList.get(i).getUsername();
+            leaderboard.add(createPosition(1+i, username));
+        }
+       return leaderboard;
+    }
+
+    public static Position createPosition(int place, String value){
+        Position position = new Position();
+        position.setPlace(place);
+        position.setName(value);
+        return position;
+    }
+
 }

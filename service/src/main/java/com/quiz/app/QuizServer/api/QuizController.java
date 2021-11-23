@@ -21,7 +21,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class QuizController implements QuizApi {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(QuizController.class);
-
     private final ServiceFacade serviceFacade;
 
     @Autowired
@@ -43,7 +42,7 @@ public class QuizController implements QuizApi {
 
     @Override
     public ResponseEntity<Quiz> createQuiz(Integer numQuestions, String topic) {
-        try{
+        try {
             Quiz quiz = serviceFacade.createQuiz(numQuestions, topic);
             return new ResponseEntity<>(quiz, HttpStatus.OK);
         } catch(BadRequestException e) {
@@ -59,22 +58,22 @@ public class QuizController implements QuizApi {
 
     @Override
     public ResponseEntity<Leaderboard> gradeQuiz(String quizId, Submissions submissions) {
-        try{
-            serviceFacade.gradeQuiz(quizId, submissions);
-            return new ResponseEntity<>(new Leaderboard(), HttpStatus.OK);
+        try {
+            Leaderboard leaderboard = serviceFacade.gradeQuiz(quizId, submissions);
+            return new ResponseEntity<>(leaderboard, HttpStatus.OK);
         } catch(BadRequestException e) {
-            LOGGER.info("End createQuiz - BAD_REQUEST");
+            LOGGER.info("End gradeQuiz - BAD_REQUEST");
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         } catch(Exception e) {
             e.printStackTrace();
-            LOGGER.info("End createQuiz - INTERNAL_ERROR");
+            LOGGER.info("End gradeQuiz - INTERNAL_ERROR");
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
     @Override
     public ResponseEntity<Quiz> takeQuiz(String quizId) {
-        try{
+        try {
             Quiz quiz = serviceFacade.takeQuiz(quizId);
             return new ResponseEntity<>(quiz, HttpStatus.OK);
         } catch(BadRequestException e) {
@@ -93,7 +92,6 @@ public class QuizController implements QuizApi {
         LOGGER.info("Begin addQuestions - topic: {}, questions: {}", topic, questions.toString());
         //add validation to ensure that question statement has a ? at the end
         // add validation that the answer .equals one of the questions
-
         LOGGER.info("End addQuestions");
         return null;
     }
