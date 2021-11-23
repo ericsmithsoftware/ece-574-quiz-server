@@ -8,6 +8,6 @@ public class NotFoundException extends RuntimeException {
     }
 
     public NotFoundException(String errorMessage){
-        errorMessage = errorMessage;
+        this.errorMessage = errorMessage;
     }
 }

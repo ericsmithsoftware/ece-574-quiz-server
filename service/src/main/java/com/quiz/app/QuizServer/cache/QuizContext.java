@@ -2,13 +2,13 @@ package com.quiz.app.QuizServer.cache;
 
 import com.quiz.app.QuizServer.domain.Question;
 import org.springframework.data.redis.core.RedisHash;
-import java.util.List;
+import java.util.Map;
 
 @RedisHash
 public class QuizContext {
 
     private String id;
-    private List<Question> questionsList;
+    private Map<String, Question> questionsMap;
 
     public QuizContext() {
 
@@ -23,12 +23,12 @@ public class QuizContext {
         return this;
     }
 
-    public List<Question> getQuestionsList() {
-        return questionsList;
+    public Map<String, Question> getQuestionsMap() {
+        return questionsMap;
     }
 
-    public QuizContext setQuestionsList(List<Question> questionsList) {
-        this.questionsList = questionsList;
+    public QuizContext setQuestionsMap(Map<String, Question> questionsMap) {
+        this.questionsMap = questionsMap;
         return this;
     }
 }

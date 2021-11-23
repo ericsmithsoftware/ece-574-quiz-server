@@ -13,26 +13,25 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class MetadataService {
+public class TopicService {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(MetadataService.class);
-
+    private static final Logger LOGGER = LoggerFactory.getLogger(TopicService.class);
     private final TopicRepository topicRepository;
 
     @Autowired
-    public MetadataService(TopicRepository topicRepository){
+    public TopicService(TopicRepository topicRepository){
         this.topicRepository = topicRepository;
     }
 
     public List<String> getTopics() {
-        List<String> topics = new ArrayList<>();
+        List<String> topicNames = new ArrayList<>();
         try{
             Optional<List<Topic>> optTopicList = Optional.of(topicRepository.findAll());
 
             optTopicList.ifPresent(topicList ->
-                    topicList.forEach(topic -> topics.add(topic.getName())));
+                    topicList.forEach(topic -> topicNames.add(topic.getName())));
 
-            if(topics.isEmpty()){
+            if(topicNames.isEmpty()){
                 LOGGER.warn("No topics were found");
                 throw new NotFoundException("Topics empty");
             }
@@ -40,7 +39,6 @@ public class MetadataService {
             LOGGER.error(e.getMessage());
             throw new NotFoundException("Unable to find topics");
         }
-
-        return topics;
+        return topicNames;
     }
 }

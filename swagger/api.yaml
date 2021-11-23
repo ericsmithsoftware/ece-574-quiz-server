@@ -15,8 +15,10 @@ tags:
     description: "quiz creation operations"
   - name: "Get"
     description: "quiz metadata"
-  - name: "Take"
-    description: "existing quiz operation"
+  - name: "Initiate"
+    description: "init quiz"
+  - name: "Grade"
+    description: "grade quiz"
 schemes:
   - "http"
 paths:
@@ -78,7 +80,7 @@ paths:
   /quiz/create:
     get:
       tags:
-        - "Create"
+        - "Initiate"
       summary: "Create a new quiz"
       description: "Create Quiz"
       operationId: "createQuiz"
@@ -104,10 +106,12 @@ paths:
             $ref: '#/definitions/Quiz'
         '400':
           description: "Invalid input"
+        '500':
+          description: "Internal Error"
   /quiz/{quizId}/take:
     get:
       tags:
-        - "Take"
+        - "Initiate"
       summary: "Take an existing"
       description: "Take a quiz"
       operationId: "takeQuiz"
@@ -115,6 +119,11 @@ paths:
         - "application/json"
       produces:
         - "application/json"
+      parameters:
+        - in: path
+          name: quizId
+          type: string
+          required: true
       responses:
         '200':
           description: "OK"
@@ -122,6 +131,37 @@ paths:
             $ref: '#/definitions/Quiz'
         '400':
           description: "Invalid input"
+        '500':
+          description: "Internal Error"
+  /quiz/{quizId}/grade:
+    get:
+      tags:
+        - "Grade"
+      summary: "Grade Quiz"
+      description: "Grade the quiz submission"
+      operationId: "gradeQuiz"
+      consumes:
+        - "application/json"
+      produces:
+        - "application/json"
+      parameters:
+        - in: path
+          name: quizId
+          type: string
+          required: true
+        - in: body
+          name: submission
+          schema:
+            $ref: '#/definitions/Submissions'
+      responses:
+        '200':
+          description: "OK"
+          schema:
+            $ref: '#/definitions/Leaderboard'
+        '400':
+          description: "Invalid input"
+        '500':
+          description: "Internal Error"
 definitions:
   TopicList:
     type: object
@@ -159,9 +199,17 @@ definitions:
           minItems: 4
           maxItems: 4
   Submissions:
-    type: array
-    items:
-      $ref: '#/definitions/Submission'
+    type: object
+    required:
+      - submissions
+      - username
+    properties:
+      submissions:
+        type: array
+        items:
+          $ref: '#/definitions/Submission'
+      username:
+        type: string
   Submission:
     type: object
     required:
@@ -172,3 +220,19 @@ definitions:
         type: string
       question:
         type: string
+      name:
+        type: string
+  Leaderboard:
+    type: array
+    items:
+      $ref: '#/definitions/Position'
+  Position:
+    type: object
+    required:
+      - name
+      - place
+    properties:
+      name:
+        type: string
+      place:
+        type: integer

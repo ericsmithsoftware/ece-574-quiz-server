@@ -2,7 +2,8 @@ package com.quiz.app.QuizServer.service;
 
 import com.quiz.app.QuizServer.cache.QuizContext;
 import com.quiz.app.QuizServer.domain.Question;
-import com.quiz.app.QuizServer.mapper.QuizMapper;
+import com.quiz.app.QuizServer.exception.NotFoundException;
+import com.quiz.app.QuizServer.mapper.ClientTypeMapper;
 import com.quiz.app.QuizServer.repository.QuizContextRepository;
 import com.quiz.app.QuizServer.repository.QuestionRepository;
 import com.quiz.app.model.Quiz;
@@ -10,8 +11,7 @@ import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 @Service
 public class QuizCreationService {
@@ -29,22 +29,35 @@ public class QuizCreationService {
 
     public Quiz createNewQuiz(int numQuestions, String topic) {
         List<Question> questions = questionRepository.findByTopicIgnoreCase(topic);
-        List<Question> quizQuestions = getNumQuestionsFromList(numQuestions, questions);
+        Map<String, Question> quizQuestionsMap = getRandomNumQuestionsAsMap(numQuestions, questions);
 
         String quizId = generateQuizId();
 
         QuizContext quizContext = new QuizContext()
-                .setId(quizId)
-                .setQuestionsList(quizQuestions);
+            .setId(quizId).setQuestionsMap(quizQuestionsMap);
 
         quizContextRepository.save(quizContext);
 
-        return QuizMapper.mapQuiz(quizId, quizQuestions);
+        return ClientTypeMapper.mapQuiz(quizId, quizQuestionsMap);
     }
 
-    private List<Question> getNumQuestionsFromList(int numQuestions, List<Question> questions) {
+    public Quiz takeExistingQuiz(String quizId){
+        Optional<QuizContext> optionalQuizContext = quizContextRepository.findById(quizId);
+        if(!optionalQuizContext.isPresent() || null == optionalQuizContext.get().getQuestionsMap()){
+            throw new NotFoundException("Unable to find " + quizId +" in cache");
+        }
+        return ClientTypeMapper.mapQuiz(quizId, optionalQuizContext.get().getQuestionsMap());
+    }
+
+    private Map<String, Question> getRandomNumQuestionsAsMap(int numQuestions, List<Question> questions) {
         Collections.shuffle(questions);
-        return questions.subList(0, numQuestions);
+        List<Question> randomQuestionsList = questions.subList(0, numQuestions);
+
+        Map<String, Question> questionMap = new HashMap<>();
+        for(Question question : randomQuestionsList) {
+            questionMap.put(question.getQuestion(), question);
+        }
+        return questionMap;
     }
 
     private String generateQuizId() {

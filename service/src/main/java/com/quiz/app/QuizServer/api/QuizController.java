@@ -2,10 +2,11 @@ package com.quiz.app.QuizServer.api;
 
 import com.quiz.app.QuizServer.exception.BadRequestException;
 import com.quiz.app.QuizServer.service.ServiceFacade;
-import com.quiz.app.QuizServer.validation.RequestValidator;
 import com.quiz.app.api.QuizApi;
+import com.quiz.app.model.Leaderboard;
 import com.quiz.app.model.Questions;
 import com.quiz.app.model.Quiz;
+import com.quiz.app.model.Submissions;
 import com.quiz.app.model.TopicList;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,6 +30,65 @@ public class QuizController implements QuizApi {
     }
 
     @Override
+    public ResponseEntity<TopicList> getTopics() {
+        try {
+            TopicList topicList = serviceFacade.getTopics();
+            return new ResponseEntity<>(topicList, HttpStatus.OK);
+        }
+        catch(Exception e) {
+            LOGGER.info("End getTopics - INTERNAL_ERROR: {}", e.getMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @Override
+    public ResponseEntity<Quiz> createQuiz(Integer numQuestions, String topic) {
+        try{
+            Quiz quiz = serviceFacade.createQuiz(numQuestions, topic);
+            return new ResponseEntity<>(quiz, HttpStatus.OK);
+        } catch(BadRequestException e) {
+            LOGGER.info("End createQuiz - BAD_REQUEST");
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        catch(Exception e) {
+            e.printStackTrace();
+            LOGGER.info("End createQuiz - INTERNAL_ERROR");
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @Override
+    public ResponseEntity<Leaderboard> gradeQuiz(String quizId, Submissions submissions) {
+        try{
+            serviceFacade.gradeQuiz(quizId, submissions);
+            return new ResponseEntity<>(new Leaderboard(), HttpStatus.OK);
+        } catch(BadRequestException e) {
+            LOGGER.info("End createQuiz - BAD_REQUEST");
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        } catch(Exception e) {
+            e.printStackTrace();
+            LOGGER.info("End createQuiz - INTERNAL_ERROR");
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @Override
+    public ResponseEntity<Quiz> takeQuiz(String quizId) {
+        try{
+            Quiz quiz = serviceFacade.takeQuiz(quizId);
+            return new ResponseEntity<>(quiz, HttpStatus.OK);
+        } catch(BadRequestException e) {
+            LOGGER.info("End takeQuiz - BAD_REQUEST");
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        catch(Exception e) {
+            e.printStackTrace();
+            LOGGER.info("End takeQuiz - INTERNAL_ERROR");
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @Override
     public ResponseEntity<Void> addQuestions(String topic, Questions questions) {
         LOGGER.info("Begin addQuestions - topic: {}, questions: {}", topic, questions.toString());
         //add validation to ensure that question statement has a ? at the end
@@ -37,42 +97,4 @@ public class QuizController implements QuizApi {
         LOGGER.info("End addQuestions");
         return null;
     }
-
-    @Override
-    public ResponseEntity<Quiz> createQuiz(Integer numQuestions, String topic) {
-        LOGGER.info("Begin createQuiz - topic: {}. numQuestions: {}", topic, numQuestions);
-        ResponseEntity<Quiz> response;
-        try{
-            RequestValidator.validate(numQuestions, topic);
-            Quiz quiz = serviceFacade.createQuiz(numQuestions, topic);
-            response = new ResponseEntity<>(quiz, HttpStatus.OK);
-        } catch(BadRequestException e){
-            LOGGER.info("End createQuiz - BAD_REQUEST");
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        }
-        catch(Exception e){
-            e.printStackTrace();
-            LOGGER.info("End createQuiz - INTERNAL_ERROR");
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-
-        LOGGER.info("End createQuiz");
-        return response;
-    }
-
-    @Override
-    public ResponseEntity<TopicList> getTopics() {
-        LOGGER.info("Begin getTopics");
-        TopicList topicList = serviceFacade.getTopics();
-        LOGGER.info("End getTopics");
-        return new ResponseEntity<>(topicList, HttpStatus.OK);
-    }
-
-    @Override
-    public ResponseEntity<Quiz> takeQuiz() {
-        LOGGER.info("Begin takeQuiz");
-        LOGGER.info("End takeQuiz");
-        return null;
-    }
-
 }

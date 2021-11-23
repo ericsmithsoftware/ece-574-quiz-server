@@ -2,28 +2,27 @@ package com.quiz.app.QuizServer.mapper;
 
 import com.quiz.app.QuizServer.domain.Question;
 import com.quiz.app.model.Quiz;
+import com.quiz.app.model.TopicList;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
-public final class QuizMapper {
-    private QuizMapper(){
+public final class ClientTypeMapper {
+    private ClientTypeMapper(){
 
     }
 
-    public static Quiz mapQuiz(String quizId, List<Question> domainQuestions){
+    public static Quiz mapQuiz(String quizId, Map<String, Question> domainQuestionMap){
         Quiz quiz = new Quiz();
         quiz.setQuizId(quizId);
-        quiz.setQuestions(mapQuestions(domainQuestions));
+        quiz.setQuestions(mapQuestions(domainQuestionMap));
         return quiz;
     }
 
-    private static List<com.quiz.app.model.Question> mapQuestions(List<Question> domainQuestions) {
-        List<com.quiz.app.model.Question> questions = new ArrayList<>();
-
-        for(Question domainQuestion : domainQuestions){
-            questions.add(mapQuestion(domainQuestion));
-        }
-        return questions;
+    private static List<com.quiz.app.model.Question> mapQuestions(Map<String, Question> domainQuestionMap) {
+        return  domainQuestionMap.values().stream().map(ClientTypeMapper::mapQuestion).collect(Collectors.toList());
     }
 
     private static com.quiz.app.model.Question mapQuestion(Question domainQuestion) {
@@ -40,5 +39,13 @@ public final class QuizMapper {
         choices.add(domainQuestion.getChoice3());
         choices.add(domainQuestion.getChoice4());
         return choices;
+    }
+
+    public static TopicList mapTopics(List<String> topicNames){
+        TopicList topicList = new TopicList();
+        if(!topicNames.isEmpty()){
+            topicList.setTopics(topicNames);
+        }
+        return topicList;
     }
 }
